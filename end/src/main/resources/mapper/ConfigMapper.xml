@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.asiainfo.yaqxfw.mapper.ConfigMapper">
+
+    <select id="getAllConfigExtendAlarm" resultType="com.asiainfo.yaqxfw.entity.ALLConfig">
+        select *
+        from (select a.type, a.name fileName, a.code fileCode,a.industry_name industryName
+              from config a
+              where a.type = 'serviceFile'
+             ) aa,
+             (select d.name countyName, d.code countyCode
+              from config d
+              where d.type = 'countyCode') dd
+        where 1 = 1
+    </select>
+    <select id="getAllAlarmConfig" resultType="com.asiainfo.yaqxfw.entity.ALLConfig">
+        select *
+        from (select a.type, a.name fileName, a.code fileCode,a.industry_name industryName
+              from config a
+              where a.type = 'alarmFile'
+             ) aa,
+             (select b.name alarmName, b.code alarmCode
+              from config b
+              where b.type = 'alarmCode') bb,
+             (select c.name levelName, c.code levelCode
+              from config c
+              where c.type = 'alarmLevel') cc,
+             (select d.name countyName, d.code countyCode
+              from config d
+              where d.type = 'countyCode') dd,
+             (select e.name actionName, e.code actionCode
+              from config e
+              where e.type = 'actionType') ee
+        where 1 = 1
+    </select>
+</mapper>

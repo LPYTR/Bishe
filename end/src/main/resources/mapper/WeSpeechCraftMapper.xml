@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.asiainfo.yaqxfw.mapper.WeSpeechCraftMapper">
+  <resultMap id="BaseResultMap" type="com.asiainfo.yaqxfw.entity.WeSpeechCraft">
+    <id column="FC_ID" jdbcType="VARCHAR" property="fcId" />
+    <result column="FC_NAME" jdbcType="VARCHAR" property="fcName" />
+    <result column="FC_CONTENT" jdbcType="VARCHAR" property="fcContent" />
+    <result column="DURATION" jdbcType="INTEGER" property="duration" />
+    <result column="PRODUCT_ID" jdbcType="CHAR" property="productId" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    FC_ID, FC_NAME, FC_CONTENT, DURATION, PRODUCT_ID, CREATE_TIME
+  </sql>
+  <select id="getWeSpeechCraftByProductId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select FC_ID, FC_NAME, FC_CONTENT, DURATION, PRODUCT_ID, CREATE_TIME
+      from WE_SPEECH_CRAFT
+     where PRODUCT_ID = #{productId,jdbcType=CHAR}
+  </select>
+  <!--
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from WE_SPEECH_CRAFT
+    where FC_ID = #{fcId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from WE_SPEECH_CRAFT
+    where FC_ID = #{fcId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.asiainfo.weather.model.WeSpeechCraft">
+    insert into WE_SPEECH_CRAFT (FC_ID, FC_NAME, FC_CONTENT,
+      PRODUCT_ID, CREATE_TIME)
+    values (#{fcId,jdbcType=VARCHAR}, #{fcName,jdbcType=VARCHAR}, #{fcContent,jdbcType=VARCHAR},
+      #{productId,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.asiainfo.weather.model.WeSpeechCraft">
+    insert into WE_SPEECH_CRAFT
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="fcId != null">
+        FC_ID,
+      </if>
+      <if test="fcName != null">
+        FC_NAME,
+      </if>
+      <if test="fcContent != null">
+        FC_CONTENT,
+      </if>
+      <if test="productId != null">
+        PRODUCT_ID,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="fcId != null">
+        #{fcId,jdbcType=VARCHAR},
+      </if>
+      <if test="fcName != null">
+        #{fcName,jdbcType=VARCHAR},
+      </if>
+      <if test="fcContent != null">
+        #{fcContent,jdbcType=VARCHAR},
+      </if>
+      <if test="productId != null">
+        #{productId,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.asiainfo.weather.model.WeSpeechCraft">
+    update WE_SPEECH_CRAFT
+    <set>
+      <if test="fcName != null">
+        FC_NAME = #{fcName,jdbcType=VARCHAR},
+      </if>
+      <if test="fcContent != null">
+        FC_CONTENT = #{fcContent,jdbcType=VARCHAR},
+      </if>
+      <if test="productId != null">
+        PRODUCT_ID = #{productId,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where FC_ID = #{fcId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.asiainfo.weather.model.WeSpeechCraft">
+    update WE_SPEECH_CRAFT
+    set FC_NAME = #{fcName,jdbcType=VARCHAR},
+      FC_CONTENT = #{fcContent,jdbcType=VARCHAR},
+      PRODUCT_ID = #{productId,jdbcType=CHAR},
+      CREATE_TIME = #{createTime,jdbcType=TIMESTAMP}
+    where FC_ID = #{fcId,jdbcType=VARCHAR}
+  </update>
+  -->
+</mapper>

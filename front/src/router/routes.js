@@ -1,0 +1,39 @@
+import Travel from '@/pages/pc/travel/index.vue'
+export default [
+    {
+        path: '/login',
+        component: () => import('@/pages/pc/login/index.vue'),
+        meta: { title: '系统登录' }
+    },
+    {
+        path: '/',
+        redirect: '/travel/home'
+    },
+    // 旅游平台
+    {
+        path: "/travel",
+        component: Travel,
+        children: [
+            {
+                path: "home", component: () => import('@/pages/pc/travel/home/index.vue'),
+                meta: {
+                    title: '雅安市文旅气象监管系统'
+                },
+            },//首页
+            {
+                path: "monitor",
+                component: () => import('@/pages/pc/travel/plan/index.vue'), // 行程规划
+            },//行程规划
+            { path: "forecast", component: () => import('@/pages/pc/travel/forecast/index.vue') },//天气预报
+            { path: "warning", component: () => import('@/pages/pc/travel/warning/index.vue') },//熔断预警
+            {
+                path: "baseuser", component: () => import('@/pages/pc/travel/user/index.vue'),
+                redirect: { path: "baseuser/disaster_manage" },
+                children: [
+                    { path: "disaster_manage", component: () => import('@/pages/pc/travel/user/Geological_disaster.vue'), },
+                    { path: "warning_manage", component: () => import('@/pages/pc/travel/user/warning_manage.vue'), },
+                ]
+            },//基础信息管理
+        ],
+    }
+]

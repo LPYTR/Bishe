@@ -1,0 +1,29 @@
+﻿# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+*/target/
+*/dist/
+*/build/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Git
+.git/
+*/.git/

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.asiainfo.yaqxfw.mapper.ProductPdfMapper">
+
+    <!--实体映射-->
+    <resultMap id="base_result_map" type="com.asiainfo.yaqxfw.entity.Filee">
+        <!--文件id-->
+        <result column="datee" property="date"/>
+        <!--用户id-->
+        <result column="id" property="id"/>
+        <!--文件md5-->
+        <result column="classification" property="classification"/>
+        <!--父级id-->
+        <result column="county_Sign" property="countySign"/>
+        <!--文件大小-->
+        <result column="file_name" property="fileName"/>
+        <!--文件名称-->
+        <result column="file_name" property="fileName"/>
+    </resultMap>
+
+
+    <select id="getPdf" resultMap="base_result_map">
+        select datee,id,classification,file_name,county_sign
+        from dbo.product_pdf
+        <where>
+            <if test="countySign != null and countySign!='' ">
+                and county_sign = #{countySign}
+            </if>
+            <if test="classification != null">
+                and classification = #{classification}
+            </if>
+            <if test="beginTime != null and beginTime!='' and endTime != null and endTime!=''">
+                and datee between #{beginTime} and #{endTime}
+            </if>
+        </where>
+        order by datee desc
+    </select>
+
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.asiainfo.yaqxfw.mapper.RainLiveMapper">
+
+    <select id="getNearestStation" resultType="com.asiainfo.yaqxfw.entity.Station" parameterType="java.math.BigDecimal">
+           select geography::Point(a.纬度, a.经度,4326).STDistance(geography::Point(${lat},${lon},4326))   length,
+                   a.所在县                                                          county,
+                   a.站名                                                           sname,
+                   a.要素个数                                                         elementNum
+            from address_jmz a
+            order by 1 asc
+    </select>
+    <select id="getStationSid" resultType="com.asiainfo.yaqxfw.entity.Station" parameterType="java.lang.String">
+        select 区站号 as sid, 经度 as lon,纬度 as lat, 所在县 as county,所在镇 as town,站名 as sname
+        from address_jmz where 区站号 = #{sid}
+    </select>
+    <select id="getRainLiveGisData" resultType="com.asiainfo.yaqxfw.entity.iot.RainLiveWithCoordinate">
+        select r.*,a.纬度 as lat,a.经度 as lon from rain_live r left join address_jmz a on r.ws_id=a.区站号
+    <where>
+        <if test="county != null and county != ''">
+            a.所在县=#{county}
+        </if>
+        <if test="town != null and town != ''">
+            and a.所在镇=#{town}
+        </if>
+
+    </where>
+    order by r.time desc
+    </select>
+    <select id="getRainLiveGisDataTravel" resultType="com.asiainfo.yaqxfw.entity.iot.RainLiveWithCoordinate"
+            parameterType="java.lang.String">
+        select r.*,a.纬度 as lat,a.经度 as lon from rain_live r left join station_gfzx a on r.ws_id=a.区站号
+        where r.ws_id=#{wsId}
+    </select>
+    <select id="getAllWsid" resultType="java.lang.String">
+        select 区站号 from station_gfzx where id &lt; 500
+    </select>
+
+</mapper>

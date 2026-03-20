@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.asiainfo.yaqxfw.mapper.WeTaskConfigMapper">
+  <resultMap id="BaseResultMap" type="com.asiainfo.yaqxfw.entity.WeTaskConfig">
+    <id column="CONFIG_CODE" jdbcType="VARCHAR" property="configCode" />
+    <result column="CONFIG_NAME" jdbcType="VARCHAR" property="configName" />
+    <result column="CONFIG_VALUE" jdbcType="VARCHAR" property="configValue" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    CONFIG_CODE, CONFIG_NAME, CONFIG_VALUE
+  </sql>
+  <!-- 获取外呼配置 -->
+  <select id="getWeTaskConfigList" parameterType="java.util.HashMap" resultMap="BaseResultMap">
+    select CONFIG_CODE, CONFIG_NAME, CONFIG_VALUE
+      from WE_TASK_CONFIG
+     where CONFIG_CODE = #{configCode,jdbcType=VARCHAR}
+  </select>
+  <!--
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from WE_TASK_CONFIG
+    where CONFIG_CODE = #{configCode,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from WE_TASK_CONFIG
+    where CONFIG_CODE = #{configCode,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.asiainfo.weather.model.WeTaskConfig">
+    insert into WE_TASK_CONFIG (CONFIG_CODE, CONFIG_NAME, CONFIG_VALUE
+      )
+    values (#{configCode,jdbcType=VARCHAR}, #{configName,jdbcType=VARCHAR}, #{configValue,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.asiainfo.weather.model.WeTaskConfig">
+    insert into WE_TASK_CONFIG
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="configCode != null">
+        CONFIG_CODE,
+      </if>
+      <if test="configName != null">
+        CONFIG_NAME,
+      </if>
+      <if test="configValue != null">
+        CONFIG_VALUE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="configCode != null">
+        #{configCode,jdbcType=VARCHAR},
+      </if>
+      <if test="configName != null">
+        #{configName,jdbcType=VARCHAR},
+      </if>
+      <if test="configValue != null">
+        #{configValue,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.asiainfo.weather.model.WeTaskConfig">
+    update WE_TASK_CONFIG
+    <set>
+      <if test="configName != null">
+        CONFIG_NAME = #{configName,jdbcType=VARCHAR},
+      </if>
+      <if test="configValue != null">
+        CONFIG_VALUE = #{configValue,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where CONFIG_CODE = #{configCode,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.asiainfo.weather.model.WeTaskConfig">
+    update WE_TASK_CONFIG
+    set CONFIG_NAME = #{configName,jdbcType=VARCHAR},
+      CONFIG_VALUE = #{configValue,jdbcType=VARCHAR}
+    where CONFIG_CODE = #{configCode,jdbcType=VARCHAR}
+  </update>
+  -->
+</mapper>

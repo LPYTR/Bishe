@@ -1,0 +1,80 @@
+/* 全局 CSS 变量 */
+:root {
+    --primary: #00C896;
+    --primary-dark: #00A87F;
+    --primary-glow: rgba(0, 200, 150, 0.35);
+    --bg-base: #0A1214;
+    --bg-panel: #0F1A1D;
+    --bg-card: #112022;
+    --border-base: #1A3A3F;
+    --border-active: #00C896;
+    --text-main: #FFFFFF;
+    --text-sub: #B8C5C7;
+    --text-weak: #869698;
+    --warning: #FF3B30;
+    --warning-yellow: #FFB800;
+}
+
+/* 清除默认样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-main);
+    background-color: var(--bg-base);
+}
+
+/* 全局滚动条 */
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-panel);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-base);
+    border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+ul, ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: #333;
+}
+
+img {
+    border: 0;
+    vertical-align: middle;
+}
+
+input, button, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    outline: none;
+    border: none;
+    background: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+.clearfix::after {
+    content: '';
+    display: block;
+    clear: both;
+}

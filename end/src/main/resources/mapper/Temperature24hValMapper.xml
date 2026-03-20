@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.asiainfo.yaqxfw.mapper.iot.Temperature24hValMapper">
+
+    <resultMap id="BaseResultMap" type="com.asiainfo.yaqxfw.entity.iot.Temperature24hVal">
+            <id property="sid" column="sid" jdbcType="VARCHAR"/>
+            <result property="bc_24h" column="bc_24h" jdbcType="DECIMAL"/>
+            <result property="tt" column="tt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        sid,bc_24h,tt
+    </sql>
+    <select id="getOneBySid" resultType="com.asiainfo.yaqxfw.entity.iot.Temperature24hVal"
+            parameterType="java.lang.String">
+        select tt,bc_24h as temperatureChange24h,sid from temperature_24h_val where sid = #{wsId};
+    </select>
+</mapper>

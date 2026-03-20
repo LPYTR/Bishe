@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.asiainfo.yaqxfw.mapper.Rain1hYbMapper">
+
+    <select id="getRainfallAndForecast" resultType="com.asiainfo.yaqxfw.entity.iot.RainLiveAndForecast"
+            parameterType="java.lang.String">
+        select a.经度 as lon,a.纬度 as lat,a.海拔 as altitude,a.要素个数 as elementNum,
+        c.*,b.rain_1h_yb,b.tt_yb as forecastTime
+        FROM dbo.station_gfzx a
+                 LEFT JOIN dbo.rain_1h_yb b ON a.区站号=b.sid
+            LEFT JOIN dbo.rain_live c ON c.ws_id=b.sid
+        <where>
+            <if test="user != null and user != ''">
+                a.用户=#{user}
+            </if>
+            <if test="begin != null and begin != ''">
+                and c.time >= #{begin}
+            </if>
+            <if test="end != null and end != ''">
+                and c.time <![CDATA[ <= ]]> #{end}
+            </if>
+        </where>
+        order by c.time desc
+    </select>
+    <select id="getLiveAndForecastByQxsid" resultType="com.asiainfo.yaqxfw.entity.iot.RainLiveAndForecast">
+        select c.*,b.rain_1h_yb,b.tt_yb as forecastTime
+        FROM  dbo.rain_1h_yb b
+        LEFT JOIN dbo.rain_live c ON c.ws_id=b.sid
+        where c.ws_id in
+        <foreach collection="qxsidList" item="id" index="index" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+    <select id="getRainfallForecast1hGis" resultType="com.asiainfo.yaqxfw.entity.iot.Rain1hWithCoordinate">
+        select r.rain_1h_yb as rainFall,r.sid as wsId ,s.经度 as lon,s.纬度 as lat,s.所在县 as county,s.站名 as wsName
+        from rain_1h_yb r
+        left join station_gfzx s on r.sid=s.区站号
+        <where>
+            <if test="user != null and user != ''">
+                s.用户=#{user}
+            </if>
+            <if test="county != null and county != ''">
+                s.所在县=#{county}
+            </if>
+        </where>
+    </select>
+
+
+</mapper>

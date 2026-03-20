@@ -1,0 +1,51 @@
+{
+    "msg": "操作成功",
+    "numIn24Hours": 3,
+    "code": 200,
+    "is24hUpdate": true,
+    "size": 3,
+    "data": [
+        {
+            "id": 1001,
+            "fullName": "雅安市雨城区发布暴雨黄色预警信号",
+            "status": "0",
+            "county": "雨城",
+            "countyName": "雨城",
+            "alarmName": "暴雨黄色预警",
+            "levelName": "黄色",
+            "actionName": "暴雨",
+            "countySign": "雨城",
+            "picRelaUrl": [{ "picUrl": "" }],
+            "beginTime": "2026-03-12 08:00:00",
+            "endTime": "2026-03-12 20:00:00"
+        },
+        {
+            "id": 1002,
+            "fullName": "雅安市天全县发布大风蓝色预警信号",
+            "status": "0",
+            "county": "天全",
+            "countyName": "天全",
+            "alarmName": "大风蓝色预警",
+            "levelName": "蓝色",
+            "actionName": "大风",
+            "countySign": "天全",
+            "picRelaUrl": [{ "picUrl": "" }],
+            "beginTime": "2026-03-12 06:00:00",
+            "endTime": "2026-03-12 18:00:00"
+        },
+        {
+            "id": 1003,
+            "fullName": "雅安市荥经县发布地质灾害气象风险橙色预警",
+            "status": "0",
+            "county": "荥经",
+            "countyName": "荥经",
+            "alarmName": "地质灾害气象风险橙色预警",
+            "levelName": "橙色",
+            "actionName": "地质灾害",
+            "countySign": "荥经",
+            "picRelaUrl": [{ "picUrl": "" }],
+            "beginTime": "2026-03-12 10:00:00",
+            "endTime": "2026-03-13 08:00:00"
+        }
+    ]
+}

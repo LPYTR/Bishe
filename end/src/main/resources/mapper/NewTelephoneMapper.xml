@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.asiainfo.yaqxfw.mapper.iot.NewTelephoneMapper">
+    <select id="getTypeOfSgroup" resultType="string">
+        select  distinct sgroup from telephone WHERE sgroup !='' AND sgroup !='nan'
+    </select>
+    <update id="updates">
+        UPDATE telephone
+        SET tel=#{tel.tel},
+            name=#{tel.name},
+            province=#{tel.province},
+            city=#{tel.city},
+            county=#{tel.county},
+            town=#{tel.town},
+            village=#{tel.village},
+            street=#{tel.street},
+            unit=#{tel.unit},
+            slevel=#{tel.slevel},
+            type=#{tel.type},
+            sgroup=#{tel.sgroup},
+            last_service_time=#{tel.lastServiceTime},
+            service_count=#{tel.serviceCount},
+            featrue_label=#{tel.featrueLabel},
+            frequency=#{tel.frequency},
+            product=#{tel.product},
+            edit_time=#{tel.editTime},
+            product_confirm=#{tel.productConfirm},
+            duty=#{tel.duty},
+            is_old_phone=#{tel.isoldphone},
+            rainforcast_confirm=#{tel.rainforcastConfirm}
+        WHERE tel = #{oldPhone}
+          and type = #{oldeType}
+    </update>
+<!--    已关联人员-->
+    <select id="getTelephoes" resultType="com.asiainfo.yaqxfw.entity.Telephone">
+        select * from telephone t WHERE
+        <if test="type">
+            not
+        </if>
+        exists(select 1 from TEL_SID ts where t.tel=ts.tel and ts.sid=#{disas.dsid})
+        AND t.[type]=#{disas.type}
+    </select>
+
+<!--    已关联人员重写-->
+    <select id="getTelephoesNew" resultType="com.asiainfo.yaqxfw.entity.Telephone">
+        select * from telephone t WHERE
+        exists(select 1 from TEL_SID ts where t.tel=ts.tel and ts.sid=#{sid})
+        AND t.type=#{type}
+    </select>
+
+    <select id="selectHazardContactList" resultType="com.asiainfo.yaqxfw.entity.iot.HazardContact"
+            parameterType="java.lang.String">
+        select t.name,t.tel,t.county,t.town,t.village ,t.street,t.featrue_label,
+               (case WHEN product_confirm ='True'  then '是' ELSE '否' end)as confirm
+        from telephone t
+        where t.tel in (
+            SELECT b.tel from disaster_point_info a
+                                  LEFT JOIN tel_sid b on a.dsid=b.sid WHERE a.dsid = #{disasterId})
+          and type='地质灾害';
+    </select>
+</mapper>

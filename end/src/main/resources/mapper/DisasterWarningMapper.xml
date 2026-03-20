@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.asiainfo.yaqxfw.mapper.iot.DisasterWarningMapper">
+    <!--producu_info表的实体映射-->
+    <resultMap id="base_product_info" type="com.asiainfo.yaqxfw.entity.ProductInfo">
+        <!--产品id-->
+        <result column="product_id" property="productId"/>
+        <!--时间-->
+        <result column="product_time" property="productTime"/>
+        <!--期数-->
+        <result column="product_number" property="productNumber"/>
+        <!--类别-->
+        <result column="product_class" property="productClass"/>
+
+        <result column="product_type" property="productType"/>
+        <!--内容-->
+        <result column="product_content" property="productContent"/>
+        <!--区域-->
+        <result column="product_area" property="productArea"/>
+        <!--气象局-->
+        <result column="product_unit" property="productUnit"/>
+        <!--时间-->
+        <result column="itt" property="itt"/>
+        <!--数据标志/正式or测试-->
+        <result column="file_cover" property="mark"/>
+    </resultMap>
+
+    <!--地灾预警查询-->
+    <select id="selectGroundDisaster" resultType="com.asiainfo.yaqxfw.entity.ProductInfo">
+    <![CDATA[
+        SELECT *
+        FROM dbo.product_info
+        WHERE product_time >= #{startTime}
+          AND product_time <= #{endTime}
+          AND product_area = #{productArea}
+          AND product_type LIKE '%${productType}%'
+        ORDER BY product_time DESC, product_area
+        ]]>
+    </select>
+    <!--预警回执(山洪 or 地灾)-->
+    <select id="selectRainDisaster" resultType="com.asiainfo.yaqxfw.entity.iot.RainDisaster">
+        SELECT dbo.telephone.name, dbo.log_product_24h.tel,
+                dbo.telephone.duty, dbo.telephone.county,
+                dbo.telephone.town, dbo.telephone.village,
+                dbo.telephone.type, dbo.telephone.sgroup,
+                dbo.log_product_24h.confirm_time,dbo.log_product_24h.confirm_type
+        FROM dbo.log_product_24h
+        LEFT JOIN dbo.telephone ON dbo.log_product_24h.tel=dbo.telephone.tel
+        WHERE product_id=#{productId}
+        AND dbo.log_product_24h.confirm_time  IS NOT NULL
+        AND dbo.log_product_24h.sms_send_time IS NOT NULL
+        AND dbo.telephone.type LIKE  '%#{type}%'
+        <!--AND dbo.telephone.rainforcast_confirm='True'-->
+    </select>
+    <!--预警回执数目-->
+    <select id="selectRainDisasterSuccess" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM dbo.log_product_24h
+        LEFT JOIN dbo.telephone ON dbo.log_product_24h.tel=dbo.telephone.tel
+        WHERE product_id=#{productId}
+        AND dbo.log_product_24h.confirm_time  IS NOT NULL
+        AND dbo.log_product_24h.sms_send_time IS NOT NULL
+        AND dbo.telephone.type LIKE  '%'+#{type}+'%'
+        <!--AND dbo.telephone.rainforcast_confirm='True'-->
+    </select>
+    <!--预警回执总数目-->
+    <select id="selectRainDisasterTotal" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM dbo.log_product_24h
+        LEFT JOIN dbo.telephone ON dbo.log_product_24h.tel=dbo.telephone.tel
+        WHERE product_id=#{productId}
+        AND dbo.log_product_24h.sms_send_time IS NOT NULL
+        AND dbo.telephone.type LIKE  '%'+#{type}+'%'
+        <!--AND dbo.telephone.rainforcast_confirm='True'-->
+    </select>
+</mapper>

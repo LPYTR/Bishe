@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.asiainfo.yaqxfw.mapper.StationMapper">
+
+
+    <select id="getStationInfoByUser" resultType="com.asiainfo.yaqxfw.entity.Station"
+            parameterType="java.lang.String">
+        select 区站号 as sid,站名 as sname,经度 as lon,纬度 as lat,所在县 as county,要素个数 as elementNum
+        from station_gfzx where 用户=#{user} and 要素个数>=2 order by 要素个数 desc
+    </select>
+    <select id="getStationHomePlace" resultType="com.asiainfo.yaqxfw.entity.Station"
+            parameterType="java.lang.String">
+        select 区站号 as sid,站名 as sname,经度 as lon,纬度 as lat,所在县 as county,所在镇 as town
+        from address_jmz where 区站号 = #{sid}
+    </select>
+    <select id="getStationInfoByWsId" resultType="com.asiainfo.yaqxfw.entity.iot.StationGfzx"
+            parameterType="java.lang.String">
+        select 区站号 as sid,站名 as sname,经度 as lon,纬度 as lat,
+               所在县 as county,要素个数 as elementNum,海拔 as latitude
+        from station_gfzx where 区站号=#{wsId} order by 要素个数 desc
+    </select>
+    <select id="getWarningDetails" resultType="com.asiainfo.yaqxfw.entity.iot.WarningDetails">
+        select r.time,r.update_time
+               <choose>
+                   <when test="elementNum==1">
+                       ,r.rain_minute as rainFall
+                   </when>
+               </choose>
+               <choose>
+                   <when test="elementNum==2">
+                       ,r.rain_minute as rainFall ,t.dqqw as temperature
+                   </when>
+               </choose>
+               <choose>
+                   <when test="elementNum>=4">
+                       ,r.rain_minute as rainFall ,t.dqqw as temperature,
+                       w.dqfs as windSpeed,w.dqfx as windDirection,
+                        h.dqsd as humidity
+                   </when>
+               </choose>
+         ,s.要素个数 as elementNum from rain_live r
+        left join temperature_live t on r.ws_id=t.ws_id
+        left join wind_live w on t.ws_id=w.ws_id
+        left join station_gfzx s on s.区站号=r.ws_id
+        left join humidity_live h on h.ws_id=r.ws_id
+        where r.ws_id= #{wsId} and r.update_time
+        BETWEEN  DATEADD(HOUR, -12, #{updateTime}) AND #{updateTime}
+    </select>
+</mapper>
