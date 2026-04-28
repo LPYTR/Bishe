@@ -7,10 +7,13 @@
 
             <div class="left">
                 <div class="item">
-                    <span :class="nav_select === 'home' ? 'active' : ''" @click="changeNav('home')">首页</span>
+                    <span :class="nav_select === 'home' ? 'active' : ''" @click="changeNav('home')">首页大屏</span>
                 </div>
                 <div class="item">
-                    <span :class="nav_select === 'monitor' ? 'active' : ''" @click="changeNav('monitor')">行程规划</span>
+                    <span :class="nav_select === 'safety' ? 'active' : ''" @click="changeNav('safety')">安全评分</span>
+                </div>
+                <div class="item">
+                    <span :class="nav_select === 'analysis' ? 'active' : ''" @click="changeNav('analysis')">数据分析</span>
                 </div>
             </div>
             <div class="title">

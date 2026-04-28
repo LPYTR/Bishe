@@ -21,9 +21,15 @@ export default [
                 },
             },//首页
             {
-                path: "monitor",
-                component: () => import('@/pages/pc/travel/plan/index.vue'), // 行程规划
-            },//行程规划
+                path: "safety",
+                component: () => import('@/pages/pc/travel/safety/index.vue'),
+                meta: { title: '景区安全评分' }
+            },//景区安全评分
+            {
+                path: "analysis",
+                component: () => import('@/pages/pc/travel/analysis/index.vue'),
+                meta: { title: '旅游气象数据分析' }
+            },//数据分析
             { path: "forecast", component: () => import('@/pages/pc/travel/forecast/index.vue') },//天气预报
             { path: "warning", component: () => import('@/pages/pc/travel/warning/index.vue') },//熔断预警
             {

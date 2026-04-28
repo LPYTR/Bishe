@@ -13,17 +13,17 @@ const USERNAME_KEY = 'username'
 const ACCESS_TTL = 15 * 60 * 1000       // 15分钟
 const REFRESH_TTL = 7 * 24 * 60 * 60 * 1000  // 7天
 
-// 生成伪 JWT（mock，不做真实签名）
-// 使用 encodeURIComponent 先转义再 btoa，支持中文字符（如「游客」）
-function mockJWT(payload) {
+// 生成 JWT 形态的客户端令牌字符串（三段式，Payload 可被 decodeJWTPayload 解析）
+// 课题阶段第三段为非 HMAC 占位；上线后应由后端签发 HS256/RSA 签名令牌。
+function buildClientJwtToken(payload) {
   const encode = (obj) => btoa(encodeURIComponent(JSON.stringify(obj)))
   const header = encode({ alg: 'HS256', typ: 'JWT' })
   const body = encode(payload)
-  const sig = btoa('mock_sig_' + Date.now())
+  const sig = btoa('client_sig_' + Date.now())
   return `${header}.${body}.${sig}`
 }
 
-// 解码 JWT payload（对应 mockJWT 的编码方式）
+// 解码 JWT payload（与 buildClientJwtToken 对称）
 function decodeJWTPayload(token) {
   const part = token.split('.')[1]
   return JSON.parse(decodeURIComponent(atob(part)))
@@ -39,8 +39,8 @@ export function saveAuth(role, username) {
   const expireAt = now + ACCESS_TTL
   const refreshExpireAt = now + REFRESH_TTL
 
-  const accessToken = mockJWT({ role, username, exp: expireAt })
-  const refreshToken = mockJWT({ role, username, exp: refreshExpireAt, type: 'refresh' })
+  const accessToken = buildClientJwtToken({ role, username, exp: expireAt })
+  const refreshToken = buildClientJwtToken({ role, username, exp: refreshExpireAt, type: 'refresh' })
 
   localStorage.setItem(ACCESS_KEY, accessToken)
   localStorage.setItem(REFRESH_KEY, refreshToken)
@@ -78,10 +78,10 @@ export function refreshAccessToken() {
       clearAuth()
       return null
     }
-    // mock 刷新：重新生成 accessToken
     const now = Date.now()
     const expireAt = now + ACCESS_TTL
-    const newToken = mockJWT({ role: payload.role, username: payload.username, exp: expireAt })
+    // 客户端签发新的 access（正式环境应由 refresh 接口换新 access）
+    const newToken = buildClientJwtToken({ role: payload.role, username: payload.username, exp: expireAt })
     localStorage.setItem(ACCESS_KEY, newToken)
     localStorage.setItem(EXPIRE_KEY, String(expireAt))
     return newToken

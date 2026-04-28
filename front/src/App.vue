@@ -39,8 +39,10 @@ body,
 
     min-width: 1800px;
     width: 100%;
-    height: 100%;
-    min-height: 1000px;
+    height: 100vh;
+    min-height: 100vh;
+    /* 根节点固定为一屏高度，避免页面级 y 轴滚动条 */
+    overflow-y: hidden;
     margin: 0;
 }
 
