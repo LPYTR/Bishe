@@ -15,6 +15,7 @@
                 <div class="item">
                     <span :class="nav_select === 'analysis' ? 'active' : ''" @click="changeNav('analysis')">数据分析</span>
                 </div>
+             
             </div>
             <div class="title">
                 <div class="logo-wrap">
@@ -27,6 +28,9 @@
                 </div>
             </div>
             <div class="right">
+               <div class="item">
+                    <span :class="nav_select === 'agent' ? 'active' : ''" @click="changeNav('agent')">智能服务</span>
+                </div>
                 <template v-if="role === 'admin'">
                     <div class="item">
                         <span :class="nav_select === 'forecast' ? 'active' : ''" @click="changeNav('forecast')">天气预报</span>

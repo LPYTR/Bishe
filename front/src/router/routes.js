@@ -30,6 +30,11 @@ export default [
                 component: () => import('@/pages/pc/travel/analysis/index.vue'),
                 meta: { title: '旅游气象数据分析' }
             },//数据分析
+            {
+                path: "agent",
+                component: () => import('@/pages/pc/travel/agent/index.vue'),
+                meta: { title: '智能化服务 Agent' }
+            },//智能化服务
             { path: "forecast", component: () => import('@/pages/pc/travel/forecast/index.vue') },//天气预报
             { path: "warning", component: () => import('@/pages/pc/travel/warning/index.vue') },//熔断预警
             {
